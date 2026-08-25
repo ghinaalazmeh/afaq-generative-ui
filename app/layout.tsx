@@ -1,6 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { SiteHeader } from "@/components/afaq/site-header"
+import { SiteFooter } from "@/components/afaq/site-footer"
 import './globals.css'
 
 const plexArabic = IBM_Plex_Sans_Arabic({
@@ -60,7 +62,12 @@ export default function RootLayout({
       className={`dark ${plexArabic.variable} ${plexMono.variable} bg-background font-sans`}
     >
       <body className="antialiased">
-        {children}
+        <SiteHeader />
+        <main className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
